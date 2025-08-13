@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Otel Check-in</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: url('img/Otel\ arka\ plan.jpg') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-shadow: 0 0 8px rgba(0,0,0,0.7);
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+    }
+    .btn {
+      padding: 15px 40px;
+      font-size: 1.5rem;
+      color: rgb(245, 241, 241);
+      background: linear-gradient(45deg, #725959, #725858);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      box-shadow: 0 0 10px #f3f70a;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #f3f70a;
+    }
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 10px #f1f504;
+      }
+      50% {
+        box-shadow: 0 0 20px #f1f500;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Otel Check-in</h1>
+  <a href="rezervasyon.html" class="btn">Rezervasyon Ol</a>
+</body>
+</html>
+
+

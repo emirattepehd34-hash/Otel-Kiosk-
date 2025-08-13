@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rezervasyon Formu</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0078d4;
+    color: white;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  form {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    border-radius: 12px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  label {
+    font-weight: 600;
+  }
+  input[type="text"], input[type="date"] {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+  }
+  button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    background-color: #ffd700;
+    color: #0078d4;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #e6c200;
+  }
+</style>
+</head>
+<body>
+
+<form id="reservationForm" action="oda_tipi.html" method="GET">
+  <label for="fullname">İsim Soyisim</label>
+  <input type="text" id="fullname" name="fullname" placeholder="Adınız ve soyadınız" required />
+
+  <label for="checkin">Giriş Tarihi</label>
+  <input type="date" id="checkin" name="checkin" required />
+
+  <label for="checkout">Çıkış Tarihi</label>
+  <input type="date" id="checkout" name="checkout" required />
+
+  <button type="submit">Oda Tipi Belirle</button>
+</form>
+
+</body>
+</html>
+

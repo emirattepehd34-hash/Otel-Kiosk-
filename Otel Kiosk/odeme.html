@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ödeme Sayfası</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+  }
+  .bg-blur {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('img/otel deniz.jpg') no-repeat center center fixed;
+    background-size: cover;
+    filter: blur(8px);
+    z-index: -1;
+  }
+  .odeme-kutu {
+    position: relative;
+    max-width: 400px;
+    margin: 60px auto;
+    background: rgba(255,255,255,0.9);
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  h2 {
+    color: #0078d4;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: 600;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px solid #0078d4;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    background-color: #0078d4;
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #005a9e;
+  }
+  #mesaj {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-blur"></div>
+
+  <div class="odeme-kutu">
+    <h2>Ödeme Sayfası</h2>
+    <form id="odemeForm">
+      <label>Ad Soyad:</label>
+      <input type="text" id="adSoyad" placeholder="Adınızı girin" required />
+
+      <label>Kredi Kartı Numarası:</label>
+      <input type="text" id="kartNo" placeholder="Kart numaranızı girin" maxlength="16" pattern="[0-9]{16}" required />
+
+      <button type="submit">Ödeme Yap</button>
+    </form>
+    <div id="mesaj"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const odaNo = params.get("odaNo");
+
+    document.getElementById("odemeForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const adSoyad = document.getElementById("adSoyad").value.trim();
+      const kartNo = document.getElementById("kartNo").value.trim();
+      const mesaj = document.getElementById("mesaj");
+
+      if (!adSoyad || !kartNo.match(/^[0-9]{16}$/)) {
+        mesaj.style.color = "red";
+        mesaj.textContent = "❌ Lütfen tüm bilgileri doğru giriniz!";
+        return;
+      }
+
+      // Oda durumunu localStorage'a kaydet
+      if (odaNo) {
+        localStorage.setItem("oda_" + odaNo, "dolu");
+      }
+
+      mesaj.style.color = "green";
+      mesaj.textContent = "✅ Ödemeniz başarıyla gerçekleşti! 3 saniye içinde oda listesine yönlendiriliyorsunuz...";
+
+      setTimeout(() => {
+        window.location.href = "oda_tipi.html";
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
